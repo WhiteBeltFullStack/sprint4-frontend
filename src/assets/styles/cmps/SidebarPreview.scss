@@ -1,0 +1,297 @@
+.sidebar-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #121212;
+  border-radius: 8px;
+  padding: 8px 8px;
+  cursor: pointer;
+  color: #fff;
+  transition: opacity 0.1s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #121212;
+  border-radius: 8px;
+  padding: 8px 8px;
+  cursor: pointer;
+  color: #fff;
+  transition: opacity 0.1s ease;
+  position: relative;
+
+  // Not active, just pressed: background goes full black (#000)
+  &:active:not(:is(.active, .selected)) {
+    background-color: #000;
+  }
+
+  // Active + pressed: slightly brighter overlay (#ffffff36)
+  &:is(.active, .selected):active {
+    background-color: #ffffff36 !important;
+  }
+
+  &.playing {
+    .details h3 {
+      color: #1ed760 !important;
+    }
+  }
+
+  &.drag-over {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #1ed760; // Spotify green
+      border-radius: 2px;
+      pointer-events: none;
+    }
+  }
+
+  &:hover:not(.collapsed) {
+    background-color: #1f1f1f;
+
+        .icon-wrapper  {
+            img {
+                opacity: 0.6;
+            }
+            // opacity: 0.6;
+            // transition: opacity 0.2s ease;
+
+      svg.play-icon {
+        display: block;
+        opacity: 1 !important;
+        z-index: 10;
+        fill: white;
+      }
+    }
+  }
+
+  &:is(.active, .selected) {
+    background-color: #2a2a2a;
+  }
+
+  .volume-icon-container {
+    flex-shrink: 0;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+
+    span {
+      display: block;
+      padding: 8px;
+    }
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    // justify-content: center;
+    gap: 2px;
+    align-items: flex-start;
+
+    h3 {
+      max-width: inherit;
+      width: 100%;
+      font-family: SpotifyMixUI;
+      font-weight: 400;
+      font-size: var(--encore-text-size-base);
+      color: var(--text-base);
+      text-overflow: ellipsis;
+      margin: 0;
+      // display: -webkit-box;
+      // -webkit-line-clamp: 1;
+      // -webkit-box-orient: vertical;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    p {
+      font-size: 14px;
+      color: #b3b3b3;
+      // margin: 2px 0 0;
+      display: flex;
+      align-items: center;
+      // gap: 6px;
+      // padding: 8px;
+      margin: 0;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      .pin-icon {
+        width: 14px;
+        height: 14px;
+        fill: #1ed760;
+      }
+
+      .dot {
+        font-size: 14px;
+      }
+
+      .pin-icon {
+        width: 12px;
+        height: 12px;
+        fill: #1ed760;
+        display: inline-flex;
+        gap: 4px;
+        margin-inline-end: 4px;
+        z-index: 10;
+      }
+
+      span {
+        color: var(--text-subdued);
+        font-size: var(--encore-text-size-smaller);
+      }
+    }
+  }
+
+
+}
+
+li.sidebar-preview.selected:hover {
+  background-color: #ffffff24;
+}
+
+// .sidebar-preview:hover .icon-wrapper img,
+// .sidebar-preview:hover .icon-wrapper svg.empty-playlist-icon {
+//     opacity: 0.6;
+//     transition: opacity 0.2s;
+// }
+
+// .sidebar-preview:hover .icon-wrapper .play-icon {
+//     display: block;
+//     opacity: 1;
+// }
+
+// .sidebar-preview .icon-wrapper .play-icon {
+//     display: none; 
+//     position: absolute;
+//     z-index: 20;
+//     fill: white;
+//     height: 24px;
+//     width: 24px;
+// }
+
+.station-context-menu {
+  background-color: rgb(24, 23, 23);
+  width: 180px;
+  border-radius: 8px;
+  padding: 2px 0;
+  list-style: none;
+  border: 0.1px solid rgba(255, 255, 255, 0.123);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    padding: 6px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    margin: 3px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
+    }
+  }
+}
+
+li.sidebar-preview:hover {
+    .icon-wrapper {
+        .img-bg {
+            opacity: 0.6;
+        }
+        svg.empty-playlist-icon {
+            opacity: 0.6;
+        }
+    }
+}
+
+aside.sidebar .preview-hover-label {
+    position: absolute;
+    transform: translateY(-56px);
+    left: 84px;
+    z-index: 99999999999999999999999999;
+    pointer-events: none;
+
+    background-color: var(--generic-tooltip-background-color, #282828);
+    border-radius: 4px;
+    box-shadow: 0 16px 24px rgba(0, 0, 0, 0.3), 0 6px 8px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-size: 14px !important;
+    max-width: 50ch;
+    height: 48px;
+    padding: 4px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .preview-info {
+        display: flex;
+        flex-direction: column;
+
+        p {
+            margin: 0;
+            padding: 0;
+        }
+
+        &.playing {
+          p.title {
+              color: #1ed760;
+          }
+        }
+
+        p.title &.playing {
+            font-size: 1rem;
+            display: block;
+            .playing &{
+              color: green;
+            }
+        }
+
+        p.songs {
+            color: var(--text-subdued);
+            font-size: var(--$encore-text-size-smaller);
+            display: block;
+        }
+    }
+}
+
+section li.sidebar-preview {
+  div.icon-wrapper {
+    button.sidebar-play-btn {
+      background-color: transparent;
+      position: absolute;
+      z-index: 3;
+      background: none;
+      padding: 12px;
+      transition-property: color, transform;
+      transition-duration: var(--shortest-3);
+      transition-timing-function: var(--productive);
+      color: #fff;
+
+      &:hover {
+        transform: scale(1.04);
+      }
+    }
+  }
+}
